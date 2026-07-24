@@ -1,57 +1,65 @@
-async function signup() {
+// -------------------- SIGNUP --------------------
+
+function signup() {
 
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
 
-    const response = await fetch("http://localhost:3000/signup", {
-
+    fetch("https://loginwebsite-o9e8.onrender.com/signup", {
         method: "POST",
-
         headers: {
             "Content-Type": "application/json"
         },
-
         body: JSON.stringify({
-            username,
-            password
+            username: username,
+            password: password
         })
+    })
+    .then(response => response.text())
+    .then(data => {
+        alert(data);
 
+        if (data === "Signup Successful") {
+            window.location.href = "login.html";
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Unable to connect to server.");
     });
 
-    const result = await response.text();
-
-    document.getElementById("message").innerHTML = result;
-
-    if (result === "Signup Successful") {
-        window.location.href = "login.html";
-    }
 }
 
-async function login() {
+// -------------------- LOGIN --------------------
 
-    const username = document.getElementById("loginUsername").value;
-    const password = document.getElementById("loginPassword").value;
+function login() {
 
-    const response = await fetch("http://localhost:3000/login", {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
 
+    fetch("https://loginwebsite-o9e8.onrender.com/login", {
         method: "POST",
-
         headers: {
             "Content-Type": "application/json"
         },
-
         body: JSON.stringify({
-            username,
-            password
+            username: username,
+            password: password
         })
+    })
+    .then(response => response.text())
+    .then(data => {
 
+        if (data === "Login Successful") {
+            window.location.href = "dashboard.html";
+        } else {
+            alert(data);
+        }
+
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Unable to connect to server.");
     });
 
-    const result = await response.text();
-
-    document.getElementById("loginMessage").innerHTML = result;
-
-    if (result === "Login Successful") {
-        window.location.href = "dashboard.html";
-    }
 }
