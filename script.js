@@ -17,11 +17,13 @@ function signup() {
     })
     .then(response => response.text())
     .then(data => {
+
         alert(data);
 
         if (data === "Signup Successful") {
             window.location.href = "login.html";
         }
+
     })
     .catch(error => {
         console.error(error);
@@ -36,6 +38,7 @@ function login() {
 
     const username = document.getElementById("loginUsername").value;
     const password = document.getElementById("loginPassword").value;
+
     fetch("https://loginwebsite-o9e8.onrender.com/login", {
         method: "POST",
         headers: {
