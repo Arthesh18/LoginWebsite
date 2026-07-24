@@ -34,9 +34,8 @@ function signup() {
 
 function login() {
 
-    const username = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
-
+    const username = document.getElementById("loginUsername").value;
+    const password = document.getElementById("loginPassword").value;
     fetch("https://loginwebsite-o9e8.onrender.com/login", {
         method: "POST",
         headers: {
